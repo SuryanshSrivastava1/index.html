@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_5ecbcc1625c611321f71b38096defc5b {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style="position: fixed; top: 10px; left: 50px; width: 400px; 
+background-color: white; padding:10px; border-radius:8px;
+box-shadow:0 2px 6px rgba(0,0,0,0.3); z-index:9999;">
+<b>Ivybridge 60-Minute Coverage Dashboard</b><br>
+<small>Sales Territory & Postcode Coverage</small>
+</div>
+    
+            <div class="folium-map" id="map_5ecbcc1625c611321f71b38096defc5b" ></div>
+        
+    
+<div style="position: fixed; bottom: 50px; left: 50px; width: 250px; 
+background-color: white; padding:10px; border-radius:8px;
+box-shadow:0 2px 6px rgba(0,0,0,0.3); z-index:9999;">
+<b>Legend</b><br>
+<span style="background:green;width:12px;height:12px;display:inline-block"></span> 0–20 mins<br>
+<span style="background:orange;width:12px;height:12px;display:inline-block"></span> 20–40 mins<br>
+<span style="background:red;width:12px;height:12px;display:inline-block"></span> 40–60 mins<br><br>
+<span style="color:blue;">●</span> Centre<br>
+<span style="color:green;">●</span> Postcode Districts
+</div>
+</body>
+<script>
+    
+    
+            var map_5ecbcc1625c611321f71b38096defc5b = L.map(
+                "map_5ecbcc1625c611321f71b38096defc5b",
+                {
+                    center: [50.39, -3.92],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 9,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_90f068300d2f1a282ffa1717b6dd1321 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_90f068300d2f1a282ffa1717b6dd1321.addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var circle_dd7887d31fac7152a719f986f54e3e29 = L.circle(
+                [50.39, -3.92],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20000, "stroke": true, "weight": 3}
+            ).addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var circle_02550a1f05d65c64a96f4c14eafa7bd1 = L.circle(
+                [50.39, -3.92],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 45000, "stroke": true, "weight": 3}
+            ).addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var circle_fe54df6845f42db257906803ae8d50d3 = L.circle(
+                [50.39, -3.92],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 70000, "stroke": true, "weight": 3}
+            ).addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var marker_b351e00a0141f359616416a28875c08d = L.marker(
+                [50.39, -3.92],
+                {
+}
+            ).addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var icon_e52f2e169153b8eebe79a057b6d81f11 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5d57215ce6c9229664c7b4ab145c8909 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a39acf372865abc437424219140e8c26 = $(`<div id="html_a39acf372865abc437424219140e8c26" style="width: 100.0%; height: 100.0%;">Harford Rd, Ivybridge (Centre)</div>`)[0];
+                popup_5d57215ce6c9229664c7b4ab145c8909.setContent(html_a39acf372865abc437424219140e8c26);
+            
+        
+
+        marker_b351e00a0141f359616416a28875c08d.bindPopup(popup_5d57215ce6c9229664c7b4ab145c8909)
+        ;
+
+        
+    
+    
+                marker_b351e00a0141f359616416a28875c08d.setIcon(icon_e52f2e169153b8eebe79a057b6d81f11);
+            
+    
+            var marker_8da995b4e50ac847650147602c8c586e = L.marker(
+                [50.39, -3.92],
+                {
+}
+            ).addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var icon_b340dfb96d75c0f7d22d59b0adfaa605 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_db0c19c9dcebde526bf62052e10311f2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_37d7ea67f05816939ea93f8f45a63da2 = $(`<div id="html_37d7ea67f05816939ea93f8f45a63da2" style="width: 100.0%; height: 100.0%;">Postcode District: PL21</div>`)[0];
+                popup_db0c19c9dcebde526bf62052e10311f2.setContent(html_37d7ea67f05816939ea93f8f45a63da2);
+            
+        
+
+        marker_8da995b4e50ac847650147602c8c586e.bindPopup(popup_db0c19c9dcebde526bf62052e10311f2)
+        ;
+
+        
+    
+    
+                marker_8da995b4e50ac847650147602c8c586e.setIcon(icon_b340dfb96d75c0f7d22d59b0adfaa605);
+            
+    
+            var marker_b23ae5daa9590895e483a182ec49c0d9 = L.marker(
+                [50.41, -4.13],
+                {
+}
+            ).addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var icon_dc581a76048dd68dcf6ae320ddb26428 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_65464c81e37485dcfef4bc68d25086b2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7d9bd7b2b7befafe3e653a03fe9c9aa0 = $(`<div id="html_7d9bd7b2b7befafe3e653a03fe9c9aa0" style="width: 100.0%; height: 100.0%;">Postcode District: PL1</div>`)[0];
+                popup_65464c81e37485dcfef4bc68d25086b2.setContent(html_7d9bd7b2b7befafe3e653a03fe9c9aa0);
+            
+        
+
+        marker_b23ae5daa9590895e483a182ec49c0d9.bindPopup(popup_65464c81e37485dcfef4bc68d25086b2)
+        ;
+
+        
+    
+    
+                marker_b23ae5daa9590895e483a182ec49c0d9.setIcon(icon_dc581a76048dd68dcf6ae320ddb26428);
+            
+    
+            var marker_147ee66403459176a626f5b56a597587 = L.marker(
+                [50.41, -4.06],
+                {
+}
+            ).addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var icon_bc2b50cb0232989703ff518a94c10e70 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_75b68aed5a8033eca293c84b94c52d38 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_40264a1ead2a994c89c222418655c22c = $(`<div id="html_40264a1ead2a994c89c222418655c22c" style="width: 100.0%; height: 100.0%;">Postcode District: PL7</div>`)[0];
+                popup_75b68aed5a8033eca293c84b94c52d38.setContent(html_40264a1ead2a994c89c222418655c22c);
+            
+        
+
+        marker_147ee66403459176a626f5b56a597587.bindPopup(popup_75b68aed5a8033eca293c84b94c52d38)
+        ;
+
+        
+    
+    
+                marker_147ee66403459176a626f5b56a597587.setIcon(icon_bc2b50cb0232989703ff518a94c10e70);
+            
+    
+            var marker_02e30a31fcee22b1366953de61910eaf = L.marker(
+                [50.36, -4.08],
+                {
+}
+            ).addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var icon_dec4f47272a233768f1b2ae2a034fe53 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_97ce4eefc47791c01f9827edd9ef549b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a711f573b8c8df476b533f4fdbf87677 = $(`<div id="html_a711f573b8c8df476b533f4fdbf87677" style="width: 100.0%; height: 100.0%;">Postcode District: PL9</div>`)[0];
+                popup_97ce4eefc47791c01f9827edd9ef549b.setContent(html_a711f573b8c8df476b533f4fdbf87677);
+            
+        
+
+        marker_02e30a31fcee22b1366953de61910eaf.bindPopup(popup_97ce4eefc47791c01f9827edd9ef549b)
+        ;
+
+        
+    
+    
+                marker_02e30a31fcee22b1366953de61910eaf.setIcon(icon_dec4f47272a233768f1b2ae2a034fe53);
+            
+    
+            var marker_ff02000b7de94aa6a984a891501ffa13 = L.marker(
+                [50.39, -3.55],
+                {
+}
+            ).addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var icon_13278e540bb91e71d69fe7b6eb180f42 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_052da678b69ff5996e93dfd0801495bd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c4389728fc4af117bdfc1720c6cd6fa7 = $(`<div id="html_c4389728fc4af117bdfc1720c6cd6fa7" style="width: 100.0%; height: 100.0%;">Postcode District: TQ12</div>`)[0];
+                popup_052da678b69ff5996e93dfd0801495bd.setContent(html_c4389728fc4af117bdfc1720c6cd6fa7);
+            
+        
+
+        marker_ff02000b7de94aa6a984a891501ffa13.bindPopup(popup_052da678b69ff5996e93dfd0801495bd)
+        ;
+
+        
+    
+    
+                marker_ff02000b7de94aa6a984a891501ffa13.setIcon(icon_13278e540bb91e71d69fe7b6eb180f42);
+            
+    
+            var marker_f8b761f889fd6a8dec88851112c3485a = L.marker(
+                [50.43, -3.56],
+                {
+}
+            ).addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var icon_08c13d5257342889e3f11d93394397d2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7e735a4de2a0474418eb4f0444f989d0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_30274db89d5f549bfa443b6df54b6057 = $(`<div id="html_30274db89d5f549bfa443b6df54b6057" style="width: 100.0%; height: 100.0%;">Postcode District: TQ3</div>`)[0];
+                popup_7e735a4de2a0474418eb4f0444f989d0.setContent(html_30274db89d5f549bfa443b6df54b6057);
+            
+        
+
+        marker_f8b761f889fd6a8dec88851112c3485a.bindPopup(popup_7e735a4de2a0474418eb4f0444f989d0)
+        ;
+
+        
+    
+    
+                marker_f8b761f889fd6a8dec88851112c3485a.setIcon(icon_08c13d5257342889e3f11d93394397d2);
+            
+    
+            var marker_8b89162bc2456ee75ae9165d409ab483 = L.marker(
+                [50.47, -3.53],
+                {
+}
+            ).addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var icon_86bba859b296e0e36355fa419a9b5b9b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_79fe1512697bc6ea91633b1791ac15d5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_67d7345b3d531a8e1ee796b95cb77460 = $(`<div id="html_67d7345b3d531a8e1ee796b95cb77460" style="width: 100.0%; height: 100.0%;">Postcode District: TQ2</div>`)[0];
+                popup_79fe1512697bc6ea91633b1791ac15d5.setContent(html_67d7345b3d531a8e1ee796b95cb77460);
+            
+        
+
+        marker_8b89162bc2456ee75ae9165d409ab483.bindPopup(popup_79fe1512697bc6ea91633b1791ac15d5)
+        ;
+
+        
+    
+    
+                marker_8b89162bc2456ee75ae9165d409ab483.setIcon(icon_86bba859b296e0e36355fa419a9b5b9b);
+            
+    
+            var marker_9c15288edcc3cfeadba7dd6b8d1ea13a = L.marker(
+                [50.47, -3.54],
+                {
+}
+            ).addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var icon_e6c14dc91c4bd6e28a124470b893f75b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_77361921e7867fe887d4748e5b37bce6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4533dadddc04c8ac3fccd35bab9b3842 = $(`<div id="html_4533dadddc04c8ac3fccd35bab9b3842" style="width: 100.0%; height: 100.0%;">Postcode District: TQ14</div>`)[0];
+                popup_77361921e7867fe887d4748e5b37bce6.setContent(html_4533dadddc04c8ac3fccd35bab9b3842);
+            
+        
+
+        marker_9c15288edcc3cfeadba7dd6b8d1ea13a.bindPopup(popup_77361921e7867fe887d4748e5b37bce6)
+        ;
+
+        
+    
+    
+                marker_9c15288edcc3cfeadba7dd6b8d1ea13a.setIcon(icon_e6c14dc91c4bd6e28a124470b893f75b);
+            
+    
+            var marker_cb3ecc70576a68e7841442ed2d07bc81 = L.marker(
+                [50.43, -3.69],
+                {
+}
+            ).addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var icon_84ce929bc824d87cc9a9be370228f404 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7a0d77c6bcc1fd979421cdd04114f833 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_86cf6af6638ee876bb6a0007c37ba2fc = $(`<div id="html_86cf6af6638ee876bb6a0007c37ba2fc" style="width: 100.0%; height: 100.0%;">Postcode District: TQ9</div>`)[0];
+                popup_7a0d77c6bcc1fd979421cdd04114f833.setContent(html_86cf6af6638ee876bb6a0007c37ba2fc);
+            
+        
+
+        marker_cb3ecc70576a68e7841442ed2d07bc81.bindPopup(popup_7a0d77c6bcc1fd979421cdd04114f833)
+        ;
+
+        
+    
+    
+                marker_cb3ecc70576a68e7841442ed2d07bc81.setIcon(icon_84ce929bc824d87cc9a9be370228f404);
+            
+    
+            var marker_afb9a0d75f75d0dd897ff38dd79b9b1b = L.marker(
+                [50.72, -3.53],
+                {
+}
+            ).addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var icon_adeca43ca2a8d5fee6bd1720a27a748d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4cbe685ff0d56b7f16114c26a4b47262 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3fbb7688fd4bf2e81eb4c2f1da5adb2b = $(`<div id="html_3fbb7688fd4bf2e81eb4c2f1da5adb2b" style="width: 100.0%; height: 100.0%;">Postcode District: EX1</div>`)[0];
+                popup_4cbe685ff0d56b7f16114c26a4b47262.setContent(html_3fbb7688fd4bf2e81eb4c2f1da5adb2b);
+            
+        
+
+        marker_afb9a0d75f75d0dd897ff38dd79b9b1b.bindPopup(popup_4cbe685ff0d56b7f16114c26a4b47262)
+        ;
+
+        
+    
+    
+                marker_afb9a0d75f75d0dd897ff38dd79b9b1b.setIcon(icon_adeca43ca2a8d5fee6bd1720a27a748d);
+            
+    
+            var marker_741b1b6481321d2f432cb8524a60a44a = L.marker(
+                [50.7, -3.52],
+                {
+}
+            ).addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var icon_d0478fe4a26fe81ddb30452b3b5bb830 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_880c9422502b33d972198107ebdaf781 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_749e5f202cc5bc4b00d445ff33605a4c = $(`<div id="html_749e5f202cc5bc4b00d445ff33605a4c" style="width: 100.0%; height: 100.0%;">Postcode District: EX2</div>`)[0];
+                popup_880c9422502b33d972198107ebdaf781.setContent(html_749e5f202cc5bc4b00d445ff33605a4c);
+            
+        
+
+        marker_741b1b6481321d2f432cb8524a60a44a.bindPopup(popup_880c9422502b33d972198107ebdaf781)
+        ;
+
+        
+    
+    
+                marker_741b1b6481321d2f432cb8524a60a44a.setIcon(icon_d0478fe4a26fe81ddb30452b3b5bb830);
+            
+    
+            var marker_319adba76ea06ebb86fb0ba8bf76bfcf = L.marker(
+                [50.73, -3.53],
+                {
+}
+            ).addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var icon_e7018d932a6b64b25571e50508d03494 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a1e2d42c2efd41024bed328c8f13d1f0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_47ffc5a9ee7f60f68f90d6458f13b832 = $(`<div id="html_47ffc5a9ee7f60f68f90d6458f13b832" style="width: 100.0%; height: 100.0%;">Postcode District: EX4</div>`)[0];
+                popup_a1e2d42c2efd41024bed328c8f13d1f0.setContent(html_47ffc5a9ee7f60f68f90d6458f13b832);
+            
+        
+
+        marker_319adba76ea06ebb86fb0ba8bf76bfcf.bindPopup(popup_a1e2d42c2efd41024bed328c8f13d1f0)
+        ;
+
+        
+    
+    
+                marker_319adba76ea06ebb86fb0ba8bf76bfcf.setIcon(icon_e7018d932a6b64b25571e50508d03494);
+            
+    
+            var marker_672f967bd574f7a097d7c27c947a4e30 = L.marker(
+                [50.62, -3.42],
+                {
+}
+            ).addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var icon_7a9dc2289a737ded8bc5a7d47cadd417 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a4617a53883e4e128d65b2a528ed9f2a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3eae472688370cdee1eca3af7f2ab20a = $(`<div id="html_3eae472688370cdee1eca3af7f2ab20a" style="width: 100.0%; height: 100.0%;">Postcode District: EX8</div>`)[0];
+                popup_a4617a53883e4e128d65b2a528ed9f2a.setContent(html_3eae472688370cdee1eca3af7f2ab20a);
+            
+        
+
+        marker_672f967bd574f7a097d7c27c947a4e30.bindPopup(popup_a4617a53883e4e128d65b2a528ed9f2a)
+        ;
+
+        
+    
+    
+                marker_672f967bd574f7a097d7c27c947a4e30.setIcon(icon_7a9dc2289a737ded8bc5a7d47cadd417);
+            
+    
+            var marker_ceeef5dedb188dbc3c0d3769426f648b = L.marker(
+                [50.59, -4.22],
+                {
+}
+            ).addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var icon_21be8fe39e228b2e0eaa2853ad915dc0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2ce0114080d8bac351c0c90f6ca89fe9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_29b9c2860b02ea025a986e18f364ed1c = $(`<div id="html_29b9c2860b02ea025a986e18f364ed1c" style="width: 100.0%; height: 100.0%;">Postcode District: PL12</div>`)[0];
+                popup_2ce0114080d8bac351c0c90f6ca89fe9.setContent(html_29b9c2860b02ea025a986e18f364ed1c);
+            
+        
+
+        marker_ceeef5dedb188dbc3c0d3769426f648b.bindPopup(popup_2ce0114080d8bac351c0c90f6ca89fe9)
+        ;
+
+        
+    
+    
+                marker_ceeef5dedb188dbc3c0d3769426f648b.setIcon(icon_21be8fe39e228b2e0eaa2853ad915dc0);
+            
+    
+            var marker_94ab5f392f432a52331a69c8a374af8f = L.marker(
+                [50.45, -4.47],
+                {
+}
+            ).addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var icon_cbcf56c16a58a0bf715f13b29588b653 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_15f494c09f21bb2de22dccb3cfb426f5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_95281cb8b844900d4d2709b1ab6a85b2 = $(`<div id="html_95281cb8b844900d4d2709b1ab6a85b2" style="width: 100.0%; height: 100.0%;">Postcode District: PL14</div>`)[0];
+                popup_15f494c09f21bb2de22dccb3cfb426f5.setContent(html_95281cb8b844900d4d2709b1ab6a85b2);
+            
+        
+
+        marker_94ab5f392f432a52331a69c8a374af8f.bindPopup(popup_15f494c09f21bb2de22dccb3cfb426f5)
+        ;
+
+        
+    
+    
+                marker_94ab5f392f432a52331a69c8a374af8f.setIcon(icon_cbcf56c16a58a0bf715f13b29588b653);
+            
+    
+            var marker_0e337d4e0816f574ce823ac23e313009 = L.marker(
+                [50.55, -4.14],
+                {
+}
+            ).addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var icon_340e9de7da89ffc85340d1ba45cc1caa = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b8a8b925696269b2e52475c206e616cb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4112588c1ccbb119b79898a87027f3a7 = $(`<div id="html_4112588c1ccbb119b79898a87027f3a7" style="width: 100.0%; height: 100.0%;">Postcode District: PL19</div>`)[0];
+                popup_b8a8b925696269b2e52475c206e616cb.setContent(html_4112588c1ccbb119b79898a87027f3a7);
+            
+        
+
+        marker_0e337d4e0816f574ce823ac23e313009.bindPopup(popup_b8a8b925696269b2e52475c206e616cb)
+        ;
+
+        
+    
+    
+                marker_0e337d4e0816f574ce823ac23e313009.setIcon(icon_340e9de7da89ffc85340d1ba45cc1caa);
+            
+    
+            var marker_07fe741164bda81217ba516ab13b86e2 = L.marker(
+                [50.34, -4.74],
+                {
+}
+            ).addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var icon_2efdd8a46ecb4898271c0fededa3cf43 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c8c3afbcd7d3c07304fefbba87080d0f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fc90733ab3c47a7e2281a79e4ed60f22 = $(`<div id="html_fc90733ab3c47a7e2281a79e4ed60f22" style="width: 100.0%; height: 100.0%;">Postcode District: PL25</div>`)[0];
+                popup_c8c3afbcd7d3c07304fefbba87080d0f.setContent(html_fc90733ab3c47a7e2281a79e4ed60f22);
+            
+        
+
+        marker_07fe741164bda81217ba516ab13b86e2.bindPopup(popup_c8c3afbcd7d3c07304fefbba87080d0f)
+        ;
+
+        
+    
+    
+                marker_07fe741164bda81217ba516ab13b86e2.setIcon(icon_2efdd8a46ecb4898271c0fededa3cf43);
+            
+    
+            var marker_574392c64d149f2f069e647094b4575f = L.marker(
+                [50.91, -3.49],
+                {
+}
+            ).addTo(map_5ecbcc1625c611321f71b38096defc5b);
+        
+    
+            var icon_0a2e12bf1f6be0bbf02d669d7e0856d9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_209f5ac27133b6d55a2a06981c5214ab = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_60419edea13910bcadaf850e9dada9e5 = $(`<div id="html_60419edea13910bcadaf850e9dada9e5" style="width: 100.0%; height: 100.0%;">Postcode District: EX16</div>`)[0];
+                popup_209f5ac27133b6d55a2a06981c5214ab.setContent(html_60419edea13910bcadaf850e9dada9e5);
+            
+        
+
+        marker_574392c64d149f2f069e647094b4575f.bindPopup(popup_209f5ac27133b6d55a2a06981c5214ab)
+        ;
+
+        
+    
+    
+                marker_574392c64d149f2f069e647094b4575f.setIcon(icon_0a2e12bf1f6be0bbf02d669d7e0856d9);
+            
+</script>
+</html>
